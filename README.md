@@ -1,6 +1,6 @@
 # Armed conflict and reported disease outbreaks: replication code
 
-Replication code for the revised manuscript:
+Replication code accompanying the accepted article:
 
 > Seven U, Martinez Juarez L. *Armed conflict and the composition of WHO-reported
 > infectious disease outbreaks: a global country-year analysis, 1996–2024.*
