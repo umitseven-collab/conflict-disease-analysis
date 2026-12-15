@@ -1,12 +1,12 @@
 # Armed conflict and reported disease outbreaks: replication code
 
-Replication code for the revised manuscript:
+Replication code accompanying the accepted article:
 
 > Seven U, Martinez Juarez L. *Armed conflict and the composition of WHO-reported
 > infectious disease outbreaks: a global country-year analysis, 1996–2024.*
-> Under review at *Conflict and Health*.
+> Accepted for publication in *Conflict and Health*.
 
-Version **1.1.0** accompanies the manuscript revision. The repository uses the
+Version **1.1.0** contains the replication code for the manuscript revision. The article has since been accepted for publication. The repository uses the
 simplified analysis script, saved as **`conflict_disease_analysis.R`**. It links
 WHO Disease Outbreak News (DON) records to the UCDP/PRIO Armed Conflict Dataset
 v25.1 and World Development Indicators (WDI).
@@ -168,7 +168,7 @@ The accompanying manuscript is:
 
 > Seven U, Martinez Juarez L. *Armed conflict and the composition of WHO-reported
 > infectious disease outbreaks: a global country-year analysis, 1996–2024.*
-> Under review at *Conflict and Health*.
+> Accepted for publication in *Conflict and Health*.
 
 ## License
 
