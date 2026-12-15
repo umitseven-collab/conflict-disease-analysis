@@ -23,7 +23,7 @@ authors:
     given-names: "Luis"
     affiliation: "Humanitarian and Conflict Response Institute, University of Manchester"
 license: MIT
-version: "1.1.0"
+version: "1.2.0-dev"
 repository-code: "https://github.com/umitseven-collab/conflict-disease-analysis"
 url: "https://github.com/umitseven-collab/conflict-disease-analysis"
 identifiers:
@@ -47,4 +47,4 @@ references:
       - family-names: "Martinez Juarez"
         given-names: "Luis"
     year: 2026
-    notes: "Manuscript under review at Conflict and Health."
+    notes: "Manuscript accepted for publication in Conflict and Health."
