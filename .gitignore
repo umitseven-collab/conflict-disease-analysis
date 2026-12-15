@@ -1,19 +1,20 @@
-# Data are not redistributed (see README); keep them out of the repo
+# Research data and outputs
 data/
+outputs/
+outputs_final/
 *.xlsx
 *.csv
-!**/example_*.csv
 
-# Generated outputs
-outputs/
+# Private research materials
+readings/
+submissions/
 
-# R / RStudio cruft
+# R and RStudio files
 .Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
 *.Rproj.bak
 
-# OS files
-.DS_Store
-Thumbs.db
+# Duplicate gitignore file
+/gitignore
