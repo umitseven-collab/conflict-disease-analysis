@@ -6,7 +6,7 @@ Replication code accompanying the accepted article:
 > infectious disease outbreaks: a global country-year analysis, 1996–2024.*
 > Accepted for publication in *Conflict and Health*.
 
-Version **1.1.0** contains the replication code for the manuscript revision. The article has since been accepted for publication. The repository uses the
+This candidate update accompanies the accepted article. Numerical equivalence with the archived analysis has not yet been verified by a complete rerun. The repository uses the
 simplified analysis script, saved as **`conflict_disease_analysis.R`**. It links
 WHO Disease Outbreak News (DON) records to the UCDP/PRIO Armed Conflict Dataset
 v25.1 and World Development Indicators (WDI).
@@ -26,14 +26,14 @@ disease. COVID-19 categories are excluded; SARS and MERS are retained in U04.
 
 The manuscript's reference analyses used **R 4.4.3 on Windows 11** and
 **fixest 0.14.0**. The script records the R and package versions used for each
-completed run in `outputs_final/sessionInfo.txt`.
+completed run in `outputs/sessionInfo.txt`.
 
 Install the required packages before running the script. Run this once in R:
 
 ```r
 install.packages(c(
   "readxl", "readr", "dplyr", "tidyr", "stringr", "purrr", "tibble",
-  "countrycode", "fixest", "nnet", "broom", "ggplot2", "scales", "WDI"
+  "countrycode", "fixest", "nnet", "broom", "ggplot2", "scales"
 ))
 ```
 
@@ -49,13 +49,11 @@ folder and place the following files there:
 | --- | --- |
 | `disease_outbreaks_HDX.xlsx` | WHO DON records structured by Torres Munguía et al., available through [Humanitarian Data Exchange](https://data.humdata.org/dataset/global-pandemic-and-epidemic-outbreaks). |
 | `UcdpPrioConflict_v25_1.csv` | [UCDP/PRIO Armed Conflict Dataset v25.1](https://ucdp.uu.se/downloads/). Use this specified version. |
-| `wdi_cache.csv` | Saved WDI data. Use the reference cache to reproduce the manuscript inputs. If absent, the script downloads and saves a new cache. |
+| `wdi_cache.csv` | Saved WDI data. Use the original reference cache to reproduce the manuscript inputs; the script requires this file and does not download new data. |
 
 The WDI indicators are population (`SP.POP.TOTL`), GDP per capita at constant
 purchasing-power parity (`NY.GDP.PCAP.PP.KD`), and urban population share
-(`SP.URB.TOTL.IN.ZS`). A fresh download covers 1995–2024 and writes its date to
-`wdi_cache_date.txt` beside the cache. Existing caches are reused. The World Bank
-may revise historical values, so a fresh download can change the results.
+(`SP.URB.TOTL.IN.ZS`). The reference cache covers 1995–2024. The World Bank may revise historical values, so do not replace the cache with a fresh download.
 
 The reference inputs have these MD5 checksums:
 
@@ -68,9 +66,7 @@ The reference inputs have these MD5 checksums:
 The original download date of the reference WDI cache was not recorded. Each
 run records the checksums of the files it actually uses in `input_manifest.csv`.
 
-Download suffixes such as `disease_outbreaks_HDX(2).xlsx` are recognised. Keep
-exactly one matching WHO workbook and one matching UCDP CSV in the data folder;
-the script stops if either is missing or has more than one match.
+Use the exact three filenames listed above.
 
 ## Running the analysis
 
@@ -83,14 +79,12 @@ the script stops if either is missing or has more than one match.
 source("conflict_disease_analysis.R")
 ```
 
-Results are written to **`outputs_final/`**. When the script finishes, it prints
+Results are written to **`outputs/`**. When the script finishes, it prints
 `Done. Outputs in ...` in the console. The bootstrap is the slowest step, and
 its running time depends on the computer. Every run recomputes the bootstrap
 and overwrites output files with the same names.
 
-By default, the script reads from `data/` if that folder exists; otherwise it
-reads from the working directory. To use other folders, edit `data_dir` and
-`out_dir` in the script's **Setup** section. Bootstrap settings are `B_BOOT`
+The script reads from `data/` and writes to `outputs/`, relative to the project folder. It checks the sample and FDR counts against the accepted article at the end of the run. These checks do not replace a full comparison of numerical outputs. Bootstrap settings are `B_BOOT`
 and `BOOT_SEED` in the **Parameters** section.
 
 ## Analyses and reproducibility
@@ -130,7 +124,7 @@ software versions change.
 
 ## Main outputs
 
-All files below are written to `outputs_final/` by default.
+All files below are written to `outputs/` by default.
 
 | Output | Contents |
 | --- | --- |
